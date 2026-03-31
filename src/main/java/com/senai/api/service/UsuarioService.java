@@ -121,29 +121,36 @@
 
         public String trocarSenha(TrocarSenhaDto dados, String login) {
 
-            if (dados.getSenhaAtual().isBlank( )|| dados.getSenhaNova().isBlank() ||
-                    dados.getSenhaAtual().isBlank() || dados.getSenhaAtual().isBlank()) {
-                throw new RuntimeException("Senha Atual e nova senha são obrigatórias.");
-            }
+                if (dados.getSenhaAtual() == null || dados.getSenhaAtual().isBlank() ||
+                        dados.getSenhaNova() == null || dados.getSenhaNova().isBlank() ||
+                        dados.getSenhaNovaConfirmacao() == null || dados.getSenhaNovaConfirmacao().isBlank()) {
 
-            for (UsuarioEntity usuario : usuarios) {
-
-                if (usuario.getLogin().equals(login)) {
-
-                    if (!usuario.getSenha().equals(dados.getSenhaAtual())) {
-                        throw new IllegalArgumentException("Senha atual incorreta");
-                    }
-
-                    if (dados.getSenhaNovaConfirmacao().length() < 8) {
-                        throw new RuntimeException("A nova senha deve ter pelo menos 8 caracteres");
-                    }
-
-                    usuario.setSenha(dados.getSenhaNovaConfirmacao());
-
-                    return "Senha alterada com sucesso";
+                    throw new RuntimeException("Senha atual e nova senha são obrigatórias.");
                 }
-            }
 
-            throw new RuntimeException("Usuário não encontrado");
-        }
+                if (dados.getSenhaNova().length() < 8) {
+                    throw new RuntimeException("Erro ao realizar a troca de senha: a nova senha deve ter pelo menos 8 caracteres.");
+                }
+
+                if (!dados.getSenhaNova().equals(dados.getSenhaNovaConfirmacao())) {
+                    throw new RuntimeException("Erro ao realizar a troca de senha: confirmação da senha incorreta.");
+                }
+
+                for (UsuarioEntity usuario : usuarios) {
+
+                    if (usuario.getLogin().equals(login)) {
+
+                        if (!usuario.getSenha().equals(dados.getSenhaAtual())) {
+                            throw new IllegalArgumentException("Erro ao realizar a troca de senha: senha atual incorreta.");
+                        }
+
+                        usuario.setSenha(dados.getSenhaNova());
+
+                        return "Senha alterada com sucesso.";
+                    }
+                }
+
+                throw new RuntimeException("Usuário não encontrado.");
             }
+        }
+

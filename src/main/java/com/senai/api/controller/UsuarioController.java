@@ -20,7 +20,6 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    // POST /api/usuario
     @PostMapping("/usuario")
     public ResponseEntity<?> criarUsuario(@RequestBody UsuarioDto usuarioDto) {
         try {
@@ -31,13 +30,13 @@ public class UsuarioController {
         }
     }
 
-    // GET /api/usuarios
+
     @GetMapping("/usuarios")
     public ResponseEntity<List<RespostaUsuarioDto>> listarUsuarios() {
         return ResponseEntity.ok(usuarioService.listarUsuarios());
     }
 
-    // GET /api/usuario/{cpf}
+
     @GetMapping("/usuario/{cpf}")
     public ResponseEntity<?> buscarUsuario(@PathVariable String cpf) {
         try {
@@ -48,7 +47,7 @@ public class UsuarioController {
         }
     }
 
-    // PUT /api/usuario/{cpf}
+
     @PutMapping("/usuario/{cpf}")
     public ResponseEntity<?> atualizarUsuario(@PathVariable String cpf, @RequestBody UsuarioDto dto) {
         try {
@@ -59,7 +58,7 @@ public class UsuarioController {
         }
     }
 
-    // DELETE /api/usuario/{cpf}
+
     @DeleteMapping("/usuario/{cpf}")
     public ResponseEntity<?> deletarUsuario(@PathVariable String cpf) {
         try {
@@ -70,33 +69,27 @@ public class UsuarioController {
         }
     }
 
-    @PostMapping("/login")
-    public ResponseEntity<String> login (@RequestBody LoginDto dados) {
-        try {
-            usuarioService.login(dados);
-            return ResponseEntity.ok("Login realizado com sucesso.");
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.OK).body(e.getMessage());
-        }
-    }
 
     @PutMapping("/usuario/senha/{login}")
     public ResponseEntity<String> trocarSenha(@RequestBody TrocarSenhaDto dados,
-                                              @PathVariable("login") String login) {
+                                              @PathVariable String login) {
         try {
             String resposta = usuarioService.trocarSenha(dados, login);
-            return ResponseEntity.ok(resposta);
+            return ResponseEntity.status(HttpStatus.OK).body(resposta);
 
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
-
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .body(e.getMessage());
         } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body(e.getMessage());
+
         }
     }
+}
 
-
-        }
 
 
 

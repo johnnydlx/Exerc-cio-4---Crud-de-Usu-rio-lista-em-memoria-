@@ -1,15 +1,10 @@
 package com.senai.api.dto;
 
 public class TrocarSenhaDto {
+
     private String senhaAtual;
     private String senhaNova;
-    private String SenhaNovaConfirmacao;
-
-    public TrocarSenhaDto(String senhaAtual, String senhaNova, String senhaNovaConfirmacao) {
-        this.senhaAtual = senhaAtual;
-        this.senhaNova = senhaNova;
-        SenhaNovaConfirmacao = senhaNovaConfirmacao;
-    }
+    private String senhaNovaConfirmacao;
 
     public String getSenhaAtual() {
         return senhaAtual;
@@ -28,10 +23,10 @@ public class TrocarSenhaDto {
     }
 
     public String getSenhaNovaConfirmacao() {
-        return SenhaNovaConfirmacao;
+        return senhaNovaConfirmacao;
     }
 
     public void setSenhaNovaConfirmacao(String senhaNovaConfirmacao) {
-        SenhaNovaConfirmacao = senhaNovaConfirmacao;
+        this.senhaNovaConfirmacao = senhaNovaConfirmacao;
     }
 }
