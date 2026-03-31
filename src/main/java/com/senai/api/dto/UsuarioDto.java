@@ -6,6 +6,7 @@ public class UsuarioDto {
     private String login;
     private String senha;
 
+
     // Getters e Setters
     public String getCpf() { return cpf; }
     public void setCpf(String cpf) { this.cpf = cpf; }
@@ -17,5 +18,5 @@ public class UsuarioDto {
     public void setLogin(String login) { this.login = login; }
 
     public String getSenha() { return senha; }
-    public void setSenha(String senha) { this.senha = senha; }
-}
+    public void setSenha(String senha) { this.senha = senha; }}
+

@@ -1,7 +1,10 @@
 package com.senai.api.controller;
+import com.senai.api.dto.LoginDto;
 import com.senai.api.dto.RespostaUsuarioDto;
+import com.senai.api.dto.TrocarSenhaDto;
 import com.senai.api.dto.UsuarioDto;
 import com.senai.api.service.UsuarioService;
+import org.apache.juli.logging.Log;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -66,4 +69,37 @@ public class UsuarioController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
     }
-}
+
+    @PostMapping("/login")
+    public ResponseEntity<String> login (@RequestBody LoginDto dados) {
+        try {
+            usuarioService.login(dados);
+            return ResponseEntity.ok("Login realizado com sucesso.");
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.OK).body(e.getMessage());
+        }
+    }
+
+    @PutMapping("/usuario/senha/{login}")
+    public ResponseEntity<String> trocarSenha(@RequestBody TrocarSenhaDto dados,
+                                              @PathVariable("login") String login) {
+        try {
+            String resposta = usuarioService.trocarSenha(dados, login);
+            return ResponseEntity.ok(resposta);
+
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+    }
+
+
+        }
+
+
+
+
+
+
