@@ -4,6 +4,7 @@ import com.senai.api.dto.RespostaUsuarioDto;
 import com.senai.api.dto.TrocarSenhaDto;
 import com.senai.api.dto.UsuarioDto;
 import com.senai.api.service.UsuarioService;
+import jakarta.validation.Valid;
 import org.apache.juli.logging.Log;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -71,7 +72,7 @@ public class UsuarioController {
 
 
     @PutMapping("/usuario/senha/{login}")
-    public ResponseEntity<String> trocarSenha(@RequestBody TrocarSenhaDto dados,
+    public ResponseEntity<String> trocarSenha(@RequestBody  TrocarSenhaDto dados,
                                               @PathVariable String login) {
         try {
             String resposta = usuarioService.trocarSenha(dados, login);
