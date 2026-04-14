@@ -1,8 +1,16 @@
 package com.senai.api.entity;
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "CATEGORIA")
 public class CategoriaEntity {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
+
+    @Column(name = "nome")
     private String nome;
 
     public CategoriaEntity(Long id, String nome) {

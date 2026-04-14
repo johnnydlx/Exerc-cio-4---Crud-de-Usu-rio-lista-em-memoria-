@@ -12,6 +12,7 @@ import java.util.List;
 @RequestMapping("/api/categorias")
 public class CategoriaController {
 
+
     private final CategoriaService service;
 
     public CategoriaController(CategoriaService service) {
@@ -19,12 +20,18 @@ public class CategoriaController {
     }
 
     @PostMapping
-    public ResponseEntity<?> criar(@RequestBody CategoriaDto dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.criarCategoria(dto));
+    public ResponseEntity<String> cadastrar (@RequestBody CategoriaDto dto) {
+
+        boolean retorno = service.cadastrarCategoria(CategoriaDto);
+        if (retorno){
+
+        }else{
+
+        }
     }
 
     @GetMapping
     public ResponseEntity<List<CategoriaEntity>> listar() {
-        return ResponseEntity.ok(service.listarCategorias());
+        return ResponseEntity.ok(service.listarCategoriaDto));
     }
 }
